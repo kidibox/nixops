@@ -5,7 +5,7 @@
       {
         networking = {
           hostName = host.name;
-          domain = environment.environment;
+          domain = environment.domainName;
           hostId = builtins.substring 0 8 (builtins.hashString "md5" host.name);
 
           useNetworkd = true;

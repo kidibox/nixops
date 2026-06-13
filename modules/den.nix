@@ -1,33 +1,35 @@
 {
-  inputs,
+  config,
   den,
+  lib,
   ...
 }:
 {
-  flake.den = den;
+  den.schema.user.classes = lib.mkDefault [ "homeManager" ];
+  den.schema.environment.isEntity = true;
 
-  imports = [
-    (inputs.flake-file.flakeModules.dendritic or { })
-    (inputs.den.flakeModules.dendritic or { })
+  # Fleet handles host/home instantiation — exclude default walking policies.
+  den.schema.flake-system.excludes = [
+    den.policies.system-to-os-outputs
+    den.policies.system-to-hm-outputs
   ];
 
-  flake-file.inputs = {
-    den.url = "github:denful/den";
-    flake-file.url = "github:denful/flake-file";
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  den.hosts.x86_64-linux.node0 = {
+    environment = "dev";
   };
 
-  systems = [ "x86_64-linux" ];
+  den.default = {
+    nixos.system.stateVersion = "25.11";
+    homeManager.home.stateVersion = "25.11";
+  };
 
-  # den.default = {
-  #   includes = [
-  #     den.batteries.define-user
-  #     den.batteries.hostname
-  #   ];
-  #   nixos.system.stateVersion = "26.05";
-  #   homeManager.home.stateVersion = "26.05";
-  # };
+  den.default.includes = [
+    den.batteries.define-user
+    den.batteries.hostname
+    den.aspects.ssh-keys
+  ];
 
-  # den.schema.user.classes = lib.mkDefault [ "homeManager" ];
+  den.systems = [ "x86_64-linux" ];
+
+  flake.den = config.den;
 }

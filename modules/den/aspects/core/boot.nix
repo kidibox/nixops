@@ -1,5 +1,5 @@
 {
-  den.aspects.boot = {
+  den.aspects.core.boot = {
     nixos =
       { ... }:
       {
