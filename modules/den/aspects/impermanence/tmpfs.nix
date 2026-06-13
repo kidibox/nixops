@@ -1,5 +1,5 @@
 {
-  den.aspects.impermanence.tempfs = {
+  den.aspects.impermanence.tmpfs = {
     nixos =
       { ... }:
       {

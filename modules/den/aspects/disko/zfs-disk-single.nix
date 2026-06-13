@@ -8,7 +8,7 @@ let
 in
 {
   # ZFS root support aspect (packages, kernel params, services)
-  den.aspects.disk.zfs-disk-single.root = {
+  den.aspects.disko.zfs-disk-single.root = {
     nixos =
       { ... }:
       {
@@ -16,7 +16,7 @@ in
           supportedFilesystems.zfs = true;
 
           zfs = {
-            devNodes = "/dev/disk/by-id";
+            devNodes = lib.mkDefault "/dev/disk/by-id";
             forceImportRoot = true;
             forceImportAll = true;
           };
@@ -32,10 +32,10 @@ in
   };
 
   # ZFS single disk disko layout
-  den.aspects.disk.zfs-disk-single = {
+  den.aspects.disko.zfs-disk-single = {
     includes = [
-      den.aspects.disk.disko
-      den.aspects.disk.zfs-disk-single.root
+      den.aspects.disko
+      den.aspects.disko.zfs-disk-single.root
     ];
 
     settings = {
@@ -48,7 +48,7 @@ in
     nixos =
       { host, ... }:
       let
-        device = host.settings.disk.zfs-disk-single.settings.device_id;
+        device = host.settings.disko.zfs-disk-single.settings.device_id;
         emptySnapshot =
           name: "zfs list -t snapshot -H -o name | grep -E '^${name}@empty$' || zfs snapshot ${name}@empty";
       in
@@ -94,9 +94,6 @@ in
               checksum = "edonr";
               compression = "zstd";
               dnodesize = "auto";
-              encryption = "aes-256-gcm";
-              keyformat = "passphrase";
-              keylocation = "file:///tmp/secret.key";
               mountpoint = "none";
               normalization = "formD";
               relatime = "on";
@@ -105,7 +102,6 @@ in
             };
 
             postCreateHook = ''
-              zfs set keylocation="prompt" $name;
               if ! zfs list -t snap zroot/local/root@empty; then
                   zfs snapshot zroot/local/root@empty
               fi
@@ -117,7 +113,8 @@ in
                 options = {
                   mountpoint = "none";
                   canmount = "off";
-                  reservation = "10G";
+                  # Keep small enough to fit in VM test images (~2GB), override for real hardware.
+                  reservation = "256M";
                   "com.sun:auto-snapshot" = "false";
                 };
               };

@@ -1,5 +1,5 @@
 {
-  den.aspects.core.impermanence.persist-collector = {
+  den.aspects.impermanence.persist-collector = {
     nixos =
       {
         persist,

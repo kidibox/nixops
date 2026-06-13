@@ -1,5 +1,5 @@
 {
-  den.aspects.core.security.sudo = {
+  den.aspects.core = {
     nixos =
       { ... }:
       {

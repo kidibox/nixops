@@ -7,9 +7,9 @@
 {
   flake-file.inputs.impermanence.url = "github:nix-community/impermanence";
 
-  den.aspects.core.impermanence = {
+  den.aspects.impermanence = {
     includes = [
-      den.aspects.core.impermanence.persist-collector
+      den.aspects.impermanence.persist-collector
     ];
 
     settings = {

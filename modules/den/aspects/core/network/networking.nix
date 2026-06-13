@@ -1,5 +1,5 @@
 {
-  den.aspects.core.network.networking = {
+  den.aspects.core = {
     nixos =
       { environment, host, ... }:
       {
