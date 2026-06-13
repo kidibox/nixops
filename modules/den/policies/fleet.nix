@@ -24,9 +24,11 @@ in
   den.policies.fleet-to-envs =
     { self, ... }:
     lib.mapAttrsToList (
-      _: env:
+      name: env:
       resolve.to "environment" {
-        environment = env;
+        environment = env // {
+          inherit name;
+        };
       }
     ) environments;
 

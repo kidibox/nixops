@@ -10,6 +10,7 @@
 
   den.aspects.node0 = {
     includes = with den.aspects; [
+      core.network.networking
       roles.default
       roles.server
       disk.zfs-disk-single

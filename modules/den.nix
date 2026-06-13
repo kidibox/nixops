@@ -1,7 +1,6 @@
 {
   inputs,
   den,
-  lib,
   ...
 }:
 {
@@ -13,13 +12,7 @@
   ];
 
   flake-file.inputs = {
-    den.url = "github:sini/den/feat/entity-gen-schema-port";
-    gen-schema = {
-      url = "github:sini/gen-schema";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    gen-algebra.url = "github:sini/gen-algebra";
-
+    den.url = "github:denful/den";
     flake-file.url = "github:denful/flake-file";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";

@@ -2,16 +2,15 @@
   "nodes": {
     "den": {
       "locked": {
-        "lastModified": 1780687873,
-        "narHash": "sha256-u0dBzZnXU6k9Lc/8JRuqab1IDGzRQjDYw27X+4ra+ss=",
-        "owner": "sini",
+        "lastModified": 1780803601,
+        "narHash": "sha256-0lheZgtxP6Bk2IY0p5NQXlevUwgtHvfF2jaFXyCoJu0=",
+        "owner": "denful",
         "repo": "den",
-        "rev": "1b562111c1a069b71c7b0029ff045b9479b9dba6",
+        "rev": "79048eb2bdb02732932b7f9292a8e930915d5ab4",
         "type": "github"
       },
       "original": {
-        "owner": "sini",
-        "ref": "feat/entity-gen-schema-port",
+        "owner": "denful",
         "repo": "den",
         "type": "github"
       }
@@ -104,26 +103,6 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "type": "github"
-      }
-    },
-    "gen-schema": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1780016316,
-        "narHash": "sha256-JE6yIkS6Y+LG+Uu6zZGwStofDsa/BcT/9co79BY/lCE=",
-        "owner": "sini",
-        "repo": "gen-schema",
-        "rev": "c072f76be4164a854312b892867c2d007891575a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sini",
-        "repo": "gen-schema",
         "type": "github"
       }
     },
@@ -277,18 +256,15 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1780243769,
-        "narHash": "sha256-x5UQuRsH3MqI0U9afaXSNqzTPSeZlRLvFAav2Ux1pNw=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "331800de5053fcebacf6813adb5db9c9dca22a0c",
-        "type": "github"
+        "lastModified": 1781268102,
+        "narHash": "sha256-OzxtVgj26jwAo9t9GxmOsQD3waYIx71PJ3u++2hmWJQ=",
+        "rev": "49a4bd0573c376468dd7996ddb6f9fa31d8c4d97",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1015535.49a4bd0573c3/nixexprs.tar.xz"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
       }
     },
     "nixpkgs_4": {
@@ -314,7 +290,6 @@
         "disko": "disko",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
-        "gen-schema": "gen-schema",
         "git-hooks-nix": "git-hooks-nix",
         "home-manager": "home-manager",
         "impermanence": "impermanence",

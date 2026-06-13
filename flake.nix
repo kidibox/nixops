@@ -4,7 +4,7 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
-    den.url = "github:sini/den/feat/entity-gen-schema-port";
+    den.url = "github:denful/den";
     devshell = {
       url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,11 +25,7 @@
     };
     impermanence.url = "github:nix-community/impermanence";
     import-tree.url = "github:vic/import-tree";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz";
     treefmt-nix.url = "github:numtide/treefmt-nix";
-    gen-schema = {
-      url = "github:sini/gen-schema";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 }

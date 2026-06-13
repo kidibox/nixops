@@ -1,12 +1,11 @@
 {
   den.aspects.core.network.networking = {
     nixos =
-      # { environment, host, ... }:
-      { host, ... }:
+      { environment, host, ... }:
       {
         networking = {
           hostName = host.name;
-          # domain = "${host.environment}.${environment.domain}";
+          domain = environment.environment;
           hostId = builtins.substring 0 8 (builtins.hashString "md5" host.name);
 
           useNetworkd = true;

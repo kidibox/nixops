@@ -30,9 +30,9 @@
               package = self'.formatter;
             };
 
-            statix = {
-              enable = true;
-            };
+            # statix = {
+            #   enable = true;
+            # };
           };
         };
       };
