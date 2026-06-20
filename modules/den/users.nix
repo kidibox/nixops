@@ -61,6 +61,10 @@ let
           default = [ ];
           description = "SSH public keys for authorized_keys";
         };
+        hashedPassword = mkOption {
+          type = types.str;
+          description = "Hashed password for user account";
+        };
       };
     };
 in
@@ -99,7 +103,11 @@ in
     den.users.registry = {
       kid = {
         email = "arnaud.rebts@gmail.com";
-        groups = [ "admin" ];
+        groups = [
+          "admin"
+          "wheel"
+        ];
+        hashedPassword = "$6$CPWrIfFl0l9n8Rj7$sX/j2PQmU3t7DXWJ44V6HnAu3Si0It9bPQBdT6j2Yq5vPoEIEINM6Q3.UQhzOXDgf3uDp.htYVi7fAQoqRwHu1";
         sshKeys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAcnmLrPeTJeKsasfU0qn4sP4lBNeOUgRG4iZDS8nyEo kid@vulkan"
         ];

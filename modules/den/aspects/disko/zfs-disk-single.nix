@@ -207,8 +207,9 @@ in
         };
 
         virtualisation.vmVariantWithDisko = {
-          virtualisation.fileSystems."/persist".neededForBoot = true;
+          virtualisation.fileSystems."/home".neededForBoot = true;
           virtualisation.fileSystems."/cache".neededForBoot = true;
+          virtualisation.fileSystems."/persist".neededForBoot = true;
         };
       };
   };

@@ -9,14 +9,14 @@
           hostId = builtins.substring 0 8 (builtins.hashString "md5" host.name);
 
           useNetworkd = true;
-          useDHCP = false;
+          useDHCP = true;
 
           dhcpcd.enable = false;
         };
 
         systemd.network = {
           enable = true;
-          wait-online.enable = false;
+          wait-online.anyInterface = true;
         };
       };
   };
